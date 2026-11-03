@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "雨夜便利店",
+    "logline": "一只橘猫在雨夜便利店窗后打瞌睡，镜头缓缓推近。",
+    "durationSec": 5,
+    "aspectRatio": "9:16",
+    "platform": "muse",
+    "language": "zh"
+  },
+  "subject": [
+    { "id": "cat", "kind": "animal", "description": "橘色短毛猫，体态偏胖，趴在玻璃柜台后", "count": 1 }
+  ],
+  "environment": {
+    "place": "便利店靠窗的柜台",
+    "timeOfDay": "night",
+    "weather": "下雨",
+    "details": ["玻璃上有雨滴", "货架灯暖黄"]
+  },
+  "action": [
+    { "subjectId": "cat", "beat": "闭眼打瞌睡，尾巴轻轻摆动", "order": 1 }
+  ],
+  "camera": { "shot": "close-up", "movement": "dolly", "note": "缓慢推近" },
+  "lighting": { "quality": "soft", "direction": "side", "colorTemp": "warm" },
+  "visualStyle": { "look": "实拍感", "palette": "暖橙配冷蓝雨夜", "texture": "轻微颗粒" },
+  "audio": [
+    { "kind": "ambience", "description": "雨声与店内低频空调声" }
+  ],
+  "timeline": [
+    { "startSec": 0, "endSec": 2, "shot": "全景：雨夜街边，便利店窗户透出暖光", "camera": "固定" },
+    { "startSec": 2, "endSec": 5, "shot": "特写：猫脸在玻璃后，镜头缓慢推近", "action": "尾巴轻摆", "camera": "缓推" }
+  ],
+  "constraints": ["不要真人", "不要出现品牌标识"],
+  "references": [],
+  "unknowns": [
+    { "field": "audio.music", "reason": "用户未指定背景音乐", "level": "B" }
+  ]
+}
