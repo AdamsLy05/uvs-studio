@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 三层叠放的圆角播放三角：分镜的层次感，最前层实心 -->
+    <group
+        android:pivotX="54" android:pivotY="54"
+        android:scaleX="0.55" android:scaleY="0.55"
+        android:translationX="-7dp" android:translationY="-4dp">
+        <path
+            android:pathData="M46,43 L46,65 Q46,70 50.4,67.6 L71.6,56.4 Q76,54 71.6,51.6 L41.6,40.4 Q46,38 46,43 Z"
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.28" />
+    </group>
+
+    <group
+        android:pivotX="54" android:pivotY="54"
+        android:scaleX="0.78" android:scaleY="0.78"
+        android:translationX="-3.5dp" android:translationY="-2dp">
+        <path
+            android:pathData="M46,43 L46,65 Q46,70 50.4,67.6 L71.6,56.4 Q76,54 71.6,51.6 L41.6,40.4 Q46,38 46,43 Z"
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.55" />
+    </group>
+
+    <path
+        android:pathData="M46,43 L46,65 Q46,70 50.4,67.6 L71.6,56.4 Q76,54 71.6,51.6 L41.6,40.4 Q46,38 46,43 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

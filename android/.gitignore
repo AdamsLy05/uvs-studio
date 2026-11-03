@@ -1,0 +1,18 @@
+# Android / Gradle 构建产物
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+captures/
+.cxx/
+.externalNativeBuild/
+
+# 本机 SDK 路径 —— clone 后自行创建，不要提交
+local.properties
+
+# 签名证书与安装包 —— 一律不入库
+*.jks
+*.keystore
+*.apk
+*.aab
