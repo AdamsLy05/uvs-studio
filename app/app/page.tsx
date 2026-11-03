@@ -6,6 +6,7 @@ import { composePrompt, composeStoryboard } from "@/lib/compose";
 import { PLATFORMS, limitsOf } from "@/lib/platforms";
 import { formatFieldValue, labelOf } from "@/lib/labels";
 import type { UVS } from "@/lib/uvs";
+import { buildExport, downloadText, importUVS, storyboardCSV } from "@/lib/transfer";
 
 type Question = { field?: string; question?: string };
 type QA = { question: string; answer: string };
@@ -41,6 +42,8 @@ export default function Workbench() {
   const [saved, setSaved] = useState(false);
   const [parsedParams, setParsedParams] = useState<string>("");
   const [confirmClear, setConfirmClear] = useState(false);
+  const [importMsg, setImportMsg] = useState<string | null>(null);
+  const importRef = useRef<HTMLInputElement | null>(null);
   const restored = useRef(false);
 
   useEffect(() => {
@@ -239,12 +242,36 @@ export default function Workbench() {
     setTimeout(() => setSaved(false), 2000);
   }
 
+  async function handleImport(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    const text = await file.text();
+    const res = importUVS(text);
+    if (!res.ok) {
+      setImportMsg(res.message.split("\n")[0]);
+      setError(res.message);
+      return;
+    }
+    setResult({ uvs: res.uvs, valid: true, issues: [], questions: [], model: "导入" });
+    setError(null);
+    setImportMsg(res.warning ?? "已导入");
+    if (res.input) {
+      if (typeof res.input.idea === "string") setIdea(res.input.idea);
+      if (typeof res.input.durationSec === "number") setDuration(res.input.durationSec);
+      if (typeof res.input.aspectRatio === "string") setAspect(res.input.aspectRatio);
+      if (typeof res.input.platform === "string") setPlatform(res.input.platform);
+    }
+    setTimeout(() => setImportMsg(null), 2500);
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold">工作台</h1>
           <p className="mt-1 text-sm opacity-60">写下创意，拆成 UVS 结构。</p>
+          {importMsg && <p className="mt-1 text-xs text-emerald-600">{importMsg}</p>}
         </div>
         <button
           onClick={clearAll}
@@ -255,6 +282,20 @@ export default function Workbench() {
           }`}
         >
           {confirmClear ? "再点一次清空" : "清空"}
+        </button>
+        <input
+          ref={importRef}
+          type="file"
+          accept="application/json,.json"
+          className="hidden"
+          onChange={handleImport}
+        />
+        <button
+          onClick={() => importRef.current?.click()}
+          className="shrink-0 rounded-full border border-black/15 px-3 py-1 text-xs opacity-60 transition-colors dark:border-white/15"
+          title="导入之前导出的 UVS JSON"
+        >
+          导入 JSON
         </button>
       </div>
 
@@ -475,6 +516,21 @@ export default function Workbench() {
                     >
                       {copied ? "已复制 ✓" : "复制"}
                     </button>
+                    <button
+                      onClick={() => {
+                        const name = (uvs.meta.title || "uvs").replace(/[\\/:*?"<>|\s]+/g, "-").slice(0, 40);
+                        downloadText(`uvs-${name}.json`, buildExport(uvs, {
+                          idea,
+                          durationSec: duration,
+                          aspectRatio: aspect,
+                          platform,
+                        }));
+                      }}
+                      className="underline opacity-70"
+                      title="导出成 JSON，可以再导入回来"
+                    >
+                      导出 JSON
+                    </button>
                   </div>
                 </div>
                 <p className="mt-2 whitespace-pre-wrap rounded bg-black/5 p-3 text-sm leading-relaxed dark:bg-white/5">
@@ -485,7 +541,16 @@ export default function Workbench() {
               <section className="rounded-lg border border-black/10 p-3 dark:border-white/10">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-semibold">分镜时间轴</h2>
-                  <a href="/glossary" className="text-xs underline opacity-60">英文术语看不懂？</a>
+                  <div className="flex items-center gap-3">
+                    <button
+                      onClick={() => downloadText(`storyboard-${Date.now()}.csv`, storyboardCSV(board), "text/csv")}
+                      className="text-xs underline opacity-60"
+                      title="带 BOM 的 CSV，Excel 直接打开不乱码"
+                    >
+                      导出 CSV
+                    </button>
+                    <a href="/glossary" className="text-xs underline opacity-60">英文术语看不懂？</a>
+                  </div>
                 </div>
                 <div className="mt-2 overflow-x-auto">
                   <table className="w-full border-collapse text-xs">
