@@ -1,5 +1,8 @@
 # UVS Studio
 
+> 理砚集 · 作品 02 / 视频规范与提示词工具  
+> 当前公开记录：[`.github.io/blog/work/uvs-studio/`](https://adamsly05.github.io/blog/work/uvs-studio/)
+
 UVS Studio 是一个把中文创意整理为结构化视频规范（UVS）、可复制提示词与分镜表的个人工具。仓库同时提供 Next.js Web 版和 Kotlin/Jetpack Compose Android 版，两个实现共享同一套 UVS 核心规则。
 
 ## 功能
