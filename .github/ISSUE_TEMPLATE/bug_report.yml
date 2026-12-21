@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible Web or Android problem
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: "请先移除 API Key、私人提示词和其他敏感信息。"
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target
+      options:
+        - Web
+        - Android
+        - Shared UVS rules
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction
+      description: Minimal input, duration, aspect ratio, platform and steps
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Version/commit, OS, browser or Android device"

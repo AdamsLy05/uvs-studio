@@ -1,0 +1,24 @@
+name: Feature request
+description: Propose a change to UVS validation, prompt composition or workflow
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What fails or becomes ambiguous now?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: Web / Android impact
+      description: Does this change shared validation, Golden output or stored UVS data?

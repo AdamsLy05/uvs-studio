@@ -80,4 +80,6 @@ Android 工程保留了单元测试、Golden 测试、Robolectric 冒烟测试�
 
 ## 许可证
 
-仓库当前没有单独的 `LICENSE` 文件。对外许可范围尚未明确前，不应假定第三方可直接复制或再分发本项目源码。所使用 npm、Gradle 和 Android 依赖分别遵循各自许可证。
+原创源码和项目文档采用 [MIT License](LICENSE)。依赖包、DeepSeek 服务名称及第三方组件的许可不因本项目而改变，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+参与贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)；安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。
