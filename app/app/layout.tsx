@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   description: "把创意整理成结构化视频规范与提示词",
   manifest: "/manifest.webmanifest",
   applicationName: "UVS Studio",
+};
+
+export const viewport: Viewport = {
   themeColor: "#221d29",
 };
 
